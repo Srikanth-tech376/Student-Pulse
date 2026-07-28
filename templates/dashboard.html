@@ -1,0 +1,98 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - StudentPulse{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <div class="card-soft mb-4">
+            <h1>Dashboard</h1>
+            <p class="lead">Overview of students and marks</p>
+        </div>
+    </div>
+
+    <!-- Statistics Charts Section -->
+    {% if class_stats_chart %}
+    <div class="col-12 mb-4">
+        <div class="card-soft">
+            <h5 class="mb-3">Class Statistics</h5>
+            <div class="text-center">
+                <img src="{{ class_stats_chart }}" alt="Class Statistics" class="img-fluid" style="max-width: 100%; border: 1px solid #ddd; border-radius: 4px; padding: 10px;">
+            </div>
+        </div>
+    </div>
+    {% endif %}
+
+    <!-- Comparison Chart Section -->
+    {% if comparison_chart %}
+    <div class="col-12 mb-4">
+        <div class="card-soft">
+            <h5 class="mb-3">Student Comparison</h5>
+            <div class="text-center">
+                <img src="{{ comparison_chart }}" alt="Student Comparison" class="img-fluid" style="max-width: 100%; border: 1px solid #ddd; border-radius: 4px; padding: 10px;">
+            </div>
+        </div>
+    </div>
+    {% endif %}
+
+    <div class="col-12 d-flex align-items-center mb-3">
+        <div class="me-auto">
+            <h2 class="h6 mb-0">Students</h2>
+            <div class="text-muted small">Manage student records</div>
+        </div>
+        <div>
+            <a href="{{ url_for('add_student') }}" class="btn btn-primary">Add Student</a>
+        </div>
+    </div>
+
+    <div class="col-12">
+        <div class="card-soft">
+            <h2 class="h6">List</h2>
+            <div class="table-responsive">
+                <table class="table table-striped">
+                    <thead>
+                        <tr>
+                            <th>Student ID</th>
+                            <th>Name</th>
+                            <th>1st Language</th>
+                            <th>2nd Language</th>
+                            <th>3rd Language</th>
+                            <th>Mathematics</th>
+                            <th>Science</th>
+                            <th>Social</th>
+                            <th>Average</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for s in students %}
+                        <tr>
+                            <td>{{ s['Student_ID'] }}</td>
+                            <td>{{ s['Name'] }}</td>
+                            <td>{{ s['1st_Language'] }}</td>
+                            <td>{{ s['2nd_Language'] }}</td>
+                            <td>{{ s['3rd_Language'] }}</td>
+                            <td>{{ s['Mathematics'] }}</td>
+                            <td>{{ s['Science'] }}</td>
+                            <td>{{ s['Social'] }}</td>
+                            <td>
+                                <span class="badge bg-{{ s['performance_color'] }}">{{ s['average'] }}</span>
+                            </td>
+                            <td>
+                                <a href="{{ url_for('student_detail', student_id=s['Student_ID']) }}" class="btn btn-sm btn-info me-1">View</a>
+                                <a href="{{ url_for('edit_student', student_id=s['Student_ID']) }}" class="btn btn-sm btn-outline-primary me-1">Edit</a>
+                                <form action="{{ url_for('delete_student', student_id=s['Student_ID']) }}" method="post" style="display:inline">
+                                    <button class="btn btn-sm btn-danger">Delete</button>
+                                </form>
+                            </td>
+                        </tr>
+                        {% else %}
+                        <tr><td colspan="10" class="text-center text-muted">No students found.</td></tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

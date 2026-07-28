@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+
+{% block title %}Student {{ student['Student_ID'] }} - StudentPulse{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-11">
+    <div class="card-soft">
+      <div class="d-flex justify-content-between align-items-start mb-3">
+        <div>
+          <h3 class="mb-0">{{ student['Name'] }}</h3>
+          <div class="text-muted">ID: {{ student['Student_ID'] }}</div>
+        </div>
+        <div class="text-end">
+          {% if back_source == 'overview' %}
+          <a href="{{ url_for('overview') }}" class="btn btn-sm btn-link">Back to Overview</a>
+          {% else %}
+          <a href="{{ url_for('Dashboard') }}" class="btn btn-sm btn-link">Back to Dashboard</a>
+          {% endif %}
+        </div>
+      </div>
+
+      <hr>
+
+      <!-- Performance Summary -->
+      <div class="row mb-4">
+        <div class="col-md-6">
+          <h6 class="text-muted mb-2">Average Score</h6>
+          <div class="d-flex align-items-baseline">
+            <h2 class="mb-0">{{ avg if avg is not none else '—' }}</h2>
+            <span class="ms-2 text-muted">/100</span>
+          </div>
+          {% if avg is not none %}
+          <div class="progress mt-2" style="height: 8px;">
+            <div class="progress-bar" role="progressbar" style="width: {{avg }}%;" aria-valuenow="{{ avg }}" aria-valuemin="0" aria-valuemax="100"></div>
+          </div>
+          {% endif %}
+        </div>
+        <div class="col-md-6">
+          <h6 class="text-muted mb-2">Performance Rating</h6>
+          <p class="mb-0"><strong class="text-primary">{{ remark }}</strong></p>
+        </div>
+      </div>
+
+      <!-- Charts Section -->
+      <div class="row mb-4">
+        {% if performance_chart %}
+        <div class="col-12">
+          <h6 class="mb-2">Subject Performance</h6>
+          <div class="text-center">
+            <img src="{{ performance_chart }}" alt="Performance Chart" class="img-fluid" style="max-width: 100%; border: 1px solid #ddd; border-radius: 4px; padding: 8px;">
+          </div>
+        </div>
+        {% endif %}
+      </div>
+
+      <!-- Detailed Marks Table -->
+      <h6 class="mb-3">Detailed Subject Marks</h6>
+      <div class="table-responsive">
+        <table class="table table-sm">
+          <tbody>
+            <tr>
+              <th style="width: 50%;">Subject</th>
+              <td style="width: 50%; text-align: right;"><strong>{{ student['1st_Language'] or '—' }}</strong></td>
+            </tr>
+            <tr>
+              <th>2nd Language</th>
+              <td style="text-align: right;"><strong>{{ student['2nd_Language'] or '—' }}</strong></td>
+            </tr>
+            <tr>
+              <th>3rd Language</th>
+              <td style="text-align: right;"><strong>{{ student['3rd_Language'] or '—' }}</strong></td>
+            </tr>
+            <tr>
+              <th>Mathematics</th>
+              <td style="text-align: right;"><strong>{{ student['Mathematics'] or '—' }}</strong></td>
+            </tr>
+            <tr>
+              <th>Science</th>
+              <td style="text-align: right;"><strong>{{ student['Science'] or '—' }}</strong></td>
+            </tr>
+            <tr class="table-light">
+              <th>Social</th>
+              <td style="text-align: right;"><strong>{{ student['Social'] or '—' }}</strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

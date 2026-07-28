@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+
+{% block title %}Overview - StudentPulse{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <div class="card-soft mb-4">
+            <h1 class="h3">Overview</h1>
+            <p class="lead text-muted">Search for a student or view class analytics</p>
+        </div>
+    </div>
+
+    <!-- Student Search Section -->
+    <div class="col-lg-4 mb-4">
+        <div class="card-soft">
+            <h5 class="mb-3">Search Student</h5>
+            <form method="post" action="{{ url_for('overview') }}">
+                <div class="mb-3">
+                    <label class="form-label">Student ID</label>
+                    <input class="form-control" name="student_id" placeholder="Enter Student ID">
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Student Name</label>
+                    <input class="form-control" name="name" placeholder="Enter Student Name">
+                </div>
+                <button type="submit" class="btn btn-primary w-100">Search</button>
+                {% if error %}
+                <div class="mt-2 alert alert-danger mb-0">{{ error }}</div>
+                {% endif %}
+            </form>
+
+            {% if students %}
+            <hr class="my-3">
+            <h6 class="mb-2">Recent Students</h6>
+            <div class="list-group list-group-sm">
+                {% for s in students[:5] %}
+                <a href="{{ url_for('student_detail', student_id=s['Student_ID'], source='overview') }}" class="list-group-item list-group-item-action">
+                    <div class="d-flex justify-content-between">
+                        <span>{{ s['Name'] }}</span>
+                        <small class="text-muted">{{ s['Student_ID'] }}</small>
+                    </div>
+                </a>
+                {% endfor %}
+            </div>
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- Statistics Section -->
+    <div class="col-lg-8">
+        {% if class_stats_chart %}
+        <div class="card-soft mb-4">
+            <h5 class="mb-3">Class Statistics</h5>
+            <div class="text-center">
+                <img src="{{ class_stats_chart }}" alt="Class Statistics" class="img-fluid" style="max-width: 100%; border: 1px solid #ddd; border-radius: 4px; padding: 10px;">
+            </div>
+        </div>
+        {% endif %}
+
+        {% if comparison_chart %}
+        <div class="card-soft">
+            <h5 class="mb-3">Student Performance Comparison</h5>
+            <div class="text-center">
+                <img src="{{ comparison_chart }}" alt="Student Comparison" class="img-fluid" style="max-width: 100%; border: 1px solid #ddd; border-radius: 4px; padding: 10px;">
+            </div>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
